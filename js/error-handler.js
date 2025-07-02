@@ -54,6 +54,17 @@ function handleError(error, context = '') {
     };
 }
 
+
+auth.onAuthStateChanged((user) => {
+  try {
+    // ... existing auth logic ...
+  } catch (error) {
+    console.error("Authentication error:", error);
+    if (authRequiredPages.includes(window.location.pathname.split('/').pop())) {
+      window.location.href = 'login.html';
+    }
+  }
+});
 // Example usage in other files:
 // try {
 //   // Some operation

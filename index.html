@@ -488,6 +488,12 @@
         });
     });
     </script>
+    <script type="module">
+        import { db, auth } from './js/firebase-config.js';
+        // Your other app code can use db and auth here
+        window.db = db; // Make available globally if needed
+        window.auth = auth;
+    </script>
 
 </body>
 </html>

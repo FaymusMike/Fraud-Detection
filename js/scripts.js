@@ -121,6 +121,24 @@ function exportToCSV(tableId, filename) {
     }
 }
 
+function exportToExcel(tableId, filename = 'export.xlsx') {
+    const table = document.getElementById(tableId);
+    if (!table) return;
+    
+    // Using SheetJS (xlsx) library - add this to your HTML:
+    // <script src="https://cdn.sheetjs.com/xlsx-0.19.3/package/dist/xlsx.full.min.js"></script>
+    const wb = XLSX.utils.table_to_book(table);
+    XLSX.writeFile(wb, filename);
+}
+
+// Add event listeners
+document.querySelectorAll('.export-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const tableId = btn.dataset.tableId || 'mainTable';
+        exportToExcel(tableId);
+    });
+});
+
 // Add event listeners for export buttons
 document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.export-btn').forEach(btn => {
@@ -195,3 +213,63 @@ function simulateRealTimeUpdates() {
 
 // Initialize real-time updates
 document.addEventListener('DOMContentLoaded', simulateRealTimeUpdates);
+
+// In scripts.js
+function applyFilters() {
+    const severity = document.querySelector('#severityFilter').value;
+    const status = document.querySelector('#statusFilter').value;
+    const dateRange = document.querySelector('.date-range-picker').value;
+    
+    // Filter logic here
+    console.log('Applying filters:', {severity, status, dateRange});
+    // Implement actual filtering of table data
+}
+
+// Initialize date picker
+$(function() {
+    $('.date-range-picker').daterangepicker({
+        opens: 'left',
+        locale: {
+            format: 'MMM D, YYYY'
+        }
+    });
+});
+
+
+// Firebase config (see below)
+const db = firebase.database();
+
+document.getElementById('newAlertForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const formData = {
+        type: document.getElementById('alertType').value,
+        priority: document.getElementById('priority').value,
+        customer: document.getElementById('customer').value,
+        transaction: document.getElementById('transaction').value,
+        description: document.getElementById('description').value,
+        amount: document.getElementById('amount').value,
+        date: document.getElementById('date').value,
+        status: 'Open'
+    };
+    
+    try {
+        // Push to Firebase
+        const newAlertRef = db.ref('alerts').push();
+        await newAlertRef.set(formData);
+        
+        showToast('success', 'Alert created successfully!');
+        document.getElementById('newAlertForm').reset();
+        
+        // Refresh alerts list
+        refreshAlerts();
+    } catch (error) {
+        console.error('Error creating alert:', error);
+        showToast('danger', 'Failed to create alert');
+    }
+});
+
+function refreshAlerts() {
+    // Implement refresh logic
+    location.reload(); // Simple refresh for now
+}

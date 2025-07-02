@@ -21,6 +21,26 @@ function handleError(error, context = '') {
     } else if (error.message) {
         errorMessage = error.message;
     }
+
+    // Enhanced error handler in error-handler.js
+    function handleFirebaseError(error) {
+    let message = 'An error occurred';
+    
+    switch(error.code) {
+        case 'PERMISSION_DENIED':
+        message = 'You dont have permission to perform this action';
+        break;
+        case 'UNAUTHENTICATED':
+        window.location.href = 'login.html';
+        return;
+        // Add other cases as needed
+        default:
+        message = error.message || message;
+    }
+    
+    showToast('danger', message);
+    console.error('Firebase Error:', error);
+    }
     
     // Show error to user
     showToast('danger', errorMessage);

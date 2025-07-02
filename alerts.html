@@ -114,143 +114,19 @@
                             </div>
                         </div>
                         <div class="table-responsive">
-                            <table class="table table-hover">
+                            <table class="table table-hover" id="alertsTable">
                                 <thead>
                                     <tr>
                                         <th>Alert ID</th>
                                         <th>Type</th>
-                                        <th>Transaction</th>
                                         <th>Customer</th>
                                         <th>Amount</th>
                                         <th>Date</th>
                                         <th>Status</th>
-                                        <th>Priority</th>
-                                        <th>Assigned To</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>AL-2023-0456</td>
-                                        <td><span class="badge bg-danger">Card Fraud</span></td>
-                                        <td>TRX-78945612</td>
-                                        <td>John Adekunle</td>
-                                        <td>₦1,250,000</td>
-                                        <td>10:45 AM, Today</td>
-                                        <td><span class="badge bg-warning">Pending</span></td>
-                                        <td><span class="badge bg-danger">Critical</span></td>
-                                        <td>You</td>
-                                        <td>
-                                            <div class="dropdown">
-                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown">
-                                                    Actions
-                                                </button>
-                                                <ul class="dropdown-menu">
-                                                    <li><a class="dropdown-item" href="alert-detail.html"><i class="fas fa-eye me-2"></i>View Details</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-user-shield me-2"></i>Assign To</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-check-circle me-2"></i>Mark as Resolved</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-times-circle me-2"></i>Mark as False Positive</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>AL-2023-0455</td>
-                                        <td><span class="badge bg-warning">Account Takeover</span></td>
-                                        <td>TRX-78945611</td>
-                                        <td>Mary Johnson</td>
-                                        <td>₦850,000</td>
-                                        <td>9:30 AM, Today</td>
-                                        <td><span class="badge bg-info">Investigating</span></td>
-                                        <td><span class="badge bg-warning">High</span></td>
-                                        <td>Investigation Team</td>
-                                        <td>
-                                            <div class="dropdown">
-                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown">
-                                                    Actions
-                                                </button>
-                                                <ul class="dropdown-menu">
-                                                    <li><a class="dropdown-item" href="alert-detail.html"><i class="fas fa-eye me-2"></i>View Details</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-user-shield me-2"></i>Assign To</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-check-circle me-2"></i>Mark as Resolved</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-times-circle me-2"></i>Mark as False Positive</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>AL-2023-0454</td>
-                                        <td><span class="badge bg-danger">Money Laundering</span></td>
-                                        <td>TRX-78945610</td>
-                                        <td>David Okonkwo</td>
-                                        <td>₦5,000,000</td>
-                                        <td>Yesterday</td>
-                                        <td><span class="badge bg-danger">Critical</span></td>
-                                        <td><span class="badge bg-danger">Critical</span></td>
-                                        <td>Compliance Team</td>
-                                        <td>
-                                            <div class="dropdown">
-                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown">
-                                                    Actions
-                                                </button>
-                                                <ul class="dropdown-menu">
-                                                    <li><a class="dropdown-item" href="alert-detail.html"><i class="fas fa-eye me-2"></i>View Details</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-user-shield me-2"></i>Assign To</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-check-circle me-2"></i>Mark as Resolved</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-times-circle me-2"></i>Mark as False Positive</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>AL-2023-0453</td>
-                                        <td><span class="badge bg-info">Unusual Activity</span></td>
-                                        <td>TRX-78945609</td>
-                                        <td>Susan Bello</td>
-                                        <td>₦350,000</td>
-                                        <td>Yesterday</td>
-                                        <td><span class="badge bg-success">Resolved</span></td>
-                                        <td><span class="badge bg-info">Medium</span></td>
-                                        <td>You</td>
-                                        <td>
-                                            <div class="dropdown">
-                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton4" data-bs-toggle="dropdown">
-                                                    Actions
-                                                </button>
-                                                <ul class="dropdown-menu">
-                                                    <li><a class="dropdown-item" href="alert-detail.html"><i class="fas fa-eye me-2"></i>View Details</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-user-shield me-2"></i>Assign To</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-check-circle me-2"></i>Mark as Resolved</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-times-circle me-2"></i>Mark as False Positive</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>AL-2023-0452</td>
-                                        <td><span class="badge bg-warning">Phishing</span></td>
-                                        <td>TRX-78945608</td>
-                                        <td>James Okafor</td>
-                                        <td>₦120,000</td>
-                                        <td>2 days ago</td>
-                                        <td><span class="badge bg-secondary">False Positive</span></td>
-                                        <td><span class="badge bg-warning">High</span></td>
-                                        <td>Security Team</td>
-                                        <td>
-                                            <div class="dropdown">
-                                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton5" data-bs-toggle="dropdown">
-                                                    Actions
-                                                </button>
-                                                <ul class="dropdown-menu">
-                                                    <li><a class="dropdown-item" href="alert-detail.html"><i class="fas fa-eye me-2"></i>View Details</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-user-shield me-2"></i>Assign To</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-check-circle me-2"></i>Mark as Resolved</a></li>
-                                                    <li><a class="dropdown-item" href="#"><i class="fas fa-times-circle me-2"></i>Mark as False Positive</a></li>
-                                                </ul>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
+                                <tbody id="alertsTableBody"></tbody>
                             </table>
                         </div>
                         

@@ -46,3 +46,18 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+
+auth.onAuthStateChanged((user) => {
+    const publicPages = ['login.html'];
+    const currentPage = location.pathname.split('/').pop();
+    
+    if (!user && !publicPages.includes(currentPage)) {
+        localStorage.setItem('redirectUrl', location.pathname);
+        location.href = 'login.html';
+    }
+    if (user && currentPage === 'login.html') {
+        const redirectUrl = localStorage.getItem('redirectUrl') || 'index.html';
+        location.href = redirectUrl;
+    }
+});

@@ -85,19 +85,21 @@ function getCurrentUser() {
 
 // Modify the auth state observer to redirect unauthorized users
 auth.onAuthStateChanged((user) => {
-    const authRequiredPages = ['index.html', 'alerts.html', 'transactions.html', 'reports.html', 'rules.html'];
-    const currentPage = window.location.pathname.split('/').pop();
-    
-    if (authRequiredPages.includes(currentPage) {
-        if (!user) {
-            // User is not logged in, redirect to login page
-            window.location.href = 'login.html';
-        } else {
-            // User is logged in, you can optionally load user-specific data here
-            console.log('User is logged in:', user.email);
-        }
-    } else if (currentPage === 'login.html' && user) {
-        // User is logged in but on login page, redirect to dashboard
-        window.location.href = 'index.html';
+  const authRequiredPages = ['index.html', 'alerts.html', 'transactions.html', 'reports.html', 'rules.html'];
+  const currentPage = window.location.pathname.split('/').pop();
+  
+  // Check if current page requires authentication
+  if (authRequiredPages.includes(currentPage)) {
+    if (!user) {
+      // Store the attempted URL for redirect after login
+      sessionStorage.setItem('redirectUrl', window.location.pathname);
+      window.location.href = 'login.html';
     }
+  } 
+  // Redirect if logged-in user tries to access login page
+  else if (currentPage === 'login.html' && user) {
+    const redirectUrl = sessionStorage.getItem('redirectUrl') || 'index.html';
+    window.location.href = redirectUrl;
+    sessionStorage.removeItem('redirectUrl');
+  }
 });

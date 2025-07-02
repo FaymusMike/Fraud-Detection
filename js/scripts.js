@@ -237,7 +237,9 @@ $(function() {
 
 
 // Firebase config (see below)
+// Initialize services
 const db = firebase.database();
+const auth = firebase.auth();
 
 document.getElementById('newAlertForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -272,4 +274,46 @@ document.getElementById('newAlertForm').addEventListener('submit', async (e) => 
 function refreshAlerts() {
     // Implement refresh logic
     location.reload(); // Simple refresh for now
+}
+
+// Firebase configuration
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT_ID.firebaseio.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+
+
+// Authentication state observer
+auth.onAuthStateChanged((user) => {
+    if (!user) {
+        // User is not logged in, redirect to login page
+        window.location.href = 'login.html';
+    }
+});
+
+// Login function
+function login(email, password) {
+    return auth.signInWithEmailAndPassword(email, password)
+        .catch((error) => {
+            throw error;
+        });
+}
+
+// Logout function
+function logout() {
+    return auth.signOut();
+}
+
+// Get current user
+function getCurrentUser() {
+    return auth.currentUser;
 }

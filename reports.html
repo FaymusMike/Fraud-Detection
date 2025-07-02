@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | FirstTrust Bank Fraud Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation (same as index.html) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <!-- ... same navigation as index.html ... -->
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid py-4">
+        <div class="row">
+            <!-- Sidebar (same as index.html) -->
+            <div class="col-lg-2 d-none d-lg-block">
+                <!-- ... same sidebar as index.html ... -->
+            </div>
+            
+            <!-- Reports Content -->
+            <div class="col-lg-10">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="mb-0">Fraud Detection Reports</h2>
+                    <div>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#generateReportModal">
+                            <i class="fas fa-plus-circle me-1"></i> Generate Report
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Report Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="card-title">Monthly Fraud Summary</h5>
+                                        <p class="card-text text-muted small">July 2023</p>
+                                    </div>
+                                    <span class="badge bg-primary">New</span>
+                                </div>
+                                <div class="chart-container mt-3" style="height: 200px;">
+                                    <canvas id="monthlySummaryChart"></canvas>
+                                </div>
+                                <div class="d-flex justify-content-between mt-3">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">View</a>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-secondary me-1"><i class="fas fa-download"></i></button>
+                                        <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-share-alt"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="card-title">Branch Comparison</h5>
+                                        <p class="card-text text-muted small">Q2 2023</p>
+                                    </div>
+                                    <span class="badge bg-success">Updated</span>
+                                </div>
+                                <div class="chart-container mt-3" style="height: 200px;">
+                                    <canvas id="branchComparisonChart"></canvas>
+                                </div>
+                                <div class="d-flex justify-content-between mt-3">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">View</a>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-secondary me-1"><i class="fas fa-download"></i></button>
+                                        <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-share-alt"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="card-title">Fraud Type Analysis</h5>
+                                        <p class="card-text text-muted small">Year to Date</p>
+                                    </div>
+                                    <span class="badge bg-warning">Pending Review</span>
+                                </div>
+                                <div class="chart-container mt-3" style="height: 200px;">
+                                    <canvas id="fraudTypeAnalysisChart"></canvas>
+                                </div>
+                                <div class="d-flex justify-content-between mt-3">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">View</a>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-secondary me-1"><i class="fas fa-download"></i></button>
+                                        <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-share-alt"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Reports -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0">Recent Reports</h5>
+                            <div class="input-group" style="width: 300px;">
+                                <input type="text" class="form-control" placeholder="Search reports...">
+                                <button class="btn btn-outline-secondary" type="button">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Report ID</th>
+                                        <th>Title</th>
+                                        <th>Type</th>
+                                        <th>Period</th>
+                                        <th>Generated By</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>RPT-2023-0078</td>
+                                        <td>Monthly Fraud Summary - July 2023</td>
+                                        <td>Summary</td>
+                                        <td>Jul 1 - Jul 31, 2023</td>
+                                        <td>System Auto</td>
+                                        <td>Aug 1, 2023</td>
+                                        <td><span class="badge bg-primary">New</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                            <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-download"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>RPT-2023-0077</td>
+                                        <td>Q2 Fraud Analysis - 2023</td>
+                                        <td>Quarterly</td>
+                                        <td>Apr 1 - Jun 30, 2023</td>
+                                        <td>John Smith</td>
+                                        <td>Jul 15, 2023</td>
+                                        <td><span class="badge bg-success">Approved</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                            <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-download"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>RPT-2023-0076</td>
+                                        <td>Branch Performance - June 2023</td>
+                                        <td>Branch</td>
+                                        <td>Jun 1 - Jun 30, 2023</td>
+                                        <td>System Auto</td>
+                                        <td>Jul 5, 2023</td>
+                                        <td><span class="badge bg-success">Approved</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                            <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-download"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>RPT-2023-0075</td>
+                                        <td>Card Fraud Deep Dive</td>
+                                        <td>Analysis</td>
+                                        <td>Jan 1 - Jun 30, 2023</td>
+                                        <td>Mary Johnson</td>
+                                        <td>Jul 3, 2023</td>
+                                        <td><span class="badge bg-success">Approved</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                            <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-download"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>RPT-2023-0074</td>
+                                        <td>Internal Fraud Risk Assessment</td>
+                                        <td>Risk</td>
+                                        <td>Q2 2023</td>
+                                        <td>David Brown</td>
+                                        <td>Jun 28, 2023</td>
+                                        <td><span class="badge bg-warning">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                            <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-download"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <nav aria-label="Page navigation" class="mt-4">
+                            <ul class="pagination justify-content-center">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                
+                <!-- Saved Reports -->
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0">Saved Report Templates</h5>
+                            <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-plus me-1"></i> New Template
+                            </button>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Daily Fraud Snapshot</h6>
+                                        <p class="card-text text-muted small">Automated daily summary of fraud activities</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-info">Auto-Generated</span>
+                                            <div>
+                                                <button class="btn btn-sm btn-outline-primary me-1"><i class="fas fa-play"></i></button>
+                                                <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Weekly Executive Summary</h6>
+                                        <p class="card-text text-muted small">High-level fraud metrics for executives</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-info">Auto-Generated</span>
+                                            <div>
+                                                <button class="btn btn-sm btn-outline-primary me-1"><i class="fas fa-play"></i></button>
+                                                <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Monthly Regulatory Report</h6>
+                                        <p class="card-text text-muted small">Compliance reporting for CBN requirements</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-success">Approved</span>
+                                            <div>
+                                                <button class="btn btn-sm btn-outline-primary me-1"><i class="fas fa-play"></i></button>
+                                                <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generate Report Modal -->
+    <div class="modal fade" id="generateReportModal" tabindex="-1" aria-labelledby="generateReportModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="generateReportModalLabel">Generate New Report</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="reportType" class="form-label">Report Type</label>
+                                <select class="form-select" id="reportType">
+                                    <option selected>Select type</option>
+                                    <option>Summary Report</option>
+                                    <option>Detailed Analysis</option>
+                                    <option>Branch Performance</option>
+                                    <option>Fraud Type Analysis</option>
+                                    <option>Regulatory Compliance</option>
+                                    <option>Custom Report</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="reportPeriod" class="form-label">Period</label>
+                                <select class="form-select" id="reportPeriod">
+                                    <option selected>Select period</option>
+                                    <option>Daily</option>
+                                    <option>Weekly</option>
+                                    <option>Monthly</option>
+                                    <option>Quarterly</option>
+                                    <option>Yearly</option>
+                                    <option>Custom Range</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="startDate" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="startDate">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="endDate" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="endDate">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reportTitle" class="form-label">Report Title</label>
+                            <input type="text" class="form-control" id="reportTitle" placeholder="Enter report title">
+                        </div>
+                        <div class="mb-3">
+                            <label for="reportDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="reportDescription" rows="3" placeholder="Optional description"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Report Sections</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="section1" checked>
+                                <label class="form-check-label" for="section1">
+                                    Executive Summary
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="section2" checked>
+                                <label class="form-check-label" for="section2">
+                                    Fraud Metrics
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="section3" checked>
+                                <label class="form-check-label" for="section3">
+                                    Trend Analysis
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="section4">
+                                <label class="form-check-label" for="section4">
+                                    Branch Comparison
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="section5">
+                                <label class="form-check-label" for="section5">
+                                    Fraud Type Breakdown
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="section6">
+                                <label class="form-check-label" for="section6">
+                                    Recommendations
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Output Format</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="outputFormat" id="pdfFormat" checked>
+                                <label class="form-check-label" for="pdfFormat">PDF</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="outputFormat" id="excelFormat">
+                                <label class="form-check-label" for="excelFormat">Excel</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="outputFormat" id="htmlFormat">
+                                <label class="form-check-label" for="htmlFormat">HTML</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Generate Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (same as index.html) -->
+    <footer class="bg-light py-4 mt-5 border-top">
+        <!-- ... same footer as index.html ... -->
+    </footer>
+
+    <!-- Scripts (same as index.html) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/daterangepicker@3.1.0/daterangepicker.min.js"></script>
+    <script src="js/scripts.js"></script>
+    
+    <script>
+        // Initialize charts for reports page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Monthly Summary Chart
+            const monthlySummaryCtx = document.getElementById('monthlySummaryChart').getContext('2d');
+            const monthlySummaryChart = new Chart(monthlySummaryCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [{
+                        label: 'Fraud Attempts',
+                        data: [12, 19, 15, 8],
+                        backgroundColor: 'rgba(220, 53, 69, 0.7)',
+                        borderColor: 'rgba(220, 53, 69, 1)',
+                        borderWidth: 1
+                    }, {
+                        label: 'Prevented',
+                        data: [8, 14, 12, 6],
+                        backgroundColor: 'rgba(25, 135, 84, 0.7)',
+                        borderColor: 'rgba(25, 135, 84, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            
+            // Branch Comparison Chart
+            const branchComparisonCtx = document.getElementById('branchComparisonChart').getContext('2d');
+            const branchComparisonChart = new Chart(branchComparisonCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Lagos Main', 'Victoria Island', 'Ikoyi', 'Lekki', 'Ajah'],
+                    datasets: [{
+                        label: 'Fraud Incidents',
+                        data: [12, 19, 15, 8, 5],
+                        backgroundColor: 'rgba(13, 110, 253, 0.2)',
+                        borderColor: 'rgba(13, 110, 253, 1)',
+                        pointBackgroundColor: 'rgba(13, 110, 253, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(13, 110, 253, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+            
+            // Fraud Type Analysis Chart
+            const fraudTypeAnalysisCtx = document.getElementById('fraudTypeAnalysisChart').getContext('2d');
+            const fraudTypeAnalysisChart = new Chart(fraudTypeAnalysisCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Card Fraud', 'Account Takeover', 'Money Laundering', 'Phishing', 'Internal'],
+                    datasets: [{
+                        data: [35, 25, 15, 15, 10],
+                        backgroundColor: [
+                            'rgba(220, 53, 69, 0.7)',
+                            'rgba(255, 193, 7, 0.7)',
+                            'rgba(13, 110, 253, 0.7)',
+                            'rgba(25, 135, 84, 0.7)',
+                            'rgba(108, 117, 125, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(220, 53, 69, 1)',
+                            'rgba(255, 193, 7, 1)',
+                            'rgba(13, 110, 253, 1)',
+                            'rgba(25, 135, 84, 1)',
+                            'rgba(108, 117, 125, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

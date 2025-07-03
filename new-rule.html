@@ -59,7 +59,55 @@
         <div class="row">
             <!-- Sidebar (same as index.html) -->
             <div class="col-lg-2 d-none d-lg-block">
-                <!-- ... same sidebar as index.html ... -->
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Quick Actions</h5>
+                        <ul class="nav flex-column">
+                            <li class="nav-item mb-2">
+                                <a class="nav-link btn btn-outline-primary text-start" href="new-alert.html">
+                                    <i class="fas fa-plus-circle me-2"></i>Create Alert
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link btn btn-outline-success text-start" href="new-rule.html">
+                                    <i class="fas fa-plus-circle me-2"></i>Add Rule
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link btn btn-outline-info text-start" href="scan.html">
+                                    <i class="fas fa-search me-2"></i>Scan Transactions
+                                </a>
+                            </li>
+                        </ul>
+                        
+                        <h5 class="card-title mt-4 mb-3">Filters</h5>
+                        <div class="mb-3">
+                            <label class="form-label">Date Range</label>
+                            <input type="text" class="form-control date-range-picker" placeholder="Select date range">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Severity</label>
+                            <select class="form-select">
+                                <option selected>All</option>
+                                <option>Critical</option>
+                                <option>High</option>
+                                <option>Medium</option>
+                                <option>Low</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select">
+                                <option selected>All</option>
+                                <option>Open</option>
+                                <option>In Progress</option>
+                                <option>Resolved</option>
+                                <option>False Positive</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary w-100">Apply Filters</button>
+                    </div>
+                </div>
             </div>
             
             <!-- New Rule Content -->

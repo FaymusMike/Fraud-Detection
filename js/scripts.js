@@ -225,13 +225,16 @@ function applyFilters() {
     // Implement actual filtering of table data
 }
 
-// Initialize date picker
-$(function() {
+// In your scripts.js or main JS file
+$(document).ready(function() {
+    // Initialize date range picker after jQuery is loaded
     $('.date-range-picker').daterangepicker({
         opens: 'left',
         locale: {
             format: 'MMM D, YYYY'
         }
+    }, function(start, end, label) {
+        console.log("New date range selected: " + start.format('YYYY-MM-DD') + ' to ' + end.format('YYYY-MM-DD'));
     });
 });
 
